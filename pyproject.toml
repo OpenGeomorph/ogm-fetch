@@ -14,6 +14,7 @@ authors = [
     { name = "Dennis Handy", email = "d.handy@uni-koeln.de" },
 ]
 dependencies = [
+    "ogm-cube @ git+https://github.com/OpenGeomorph/ogm-cube@v0.3.0",
     "planetary-computer>=1.0",
     "pystac-client>=0.8",
 ]
@@ -39,6 +40,10 @@ docs = [
     "sphinx>=8.0",
     "sphinx-rtd-theme>=3.0",
 ]
+
+# ogm-cube is not on PyPI yet; it is installed from its release tag on GitHub.
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/ogm_fetch"]

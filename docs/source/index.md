@@ -5,13 +5,21 @@ and elevation data and builds datacubes from them on a grid given by the caller.
 physical quantities, such as reflectance and elevation in metres; the datacube format itself is
 defined by [ogm-cube](https://github.com/OpenGeomorph/ogm-cube).
 
-The package is in its design phase. Today it provides only the package setup.
+The package is in alpha, and its API may still change. Today it finds what a source offers for a
+grid and a period; selecting and downloading follow.
 
 ```{toctree}
 :caption: Getting started
 :maxdepth: 2
 
 getting-started/installation
+```
+
+```{toctree}
+:caption: User guide
+:maxdepth: 2
+
+user-guide/search
 ```
 
 ```{toctree}
