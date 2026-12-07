@@ -40,7 +40,7 @@ every search for the same grid and period gives the same order.
 
 `search` looks within the extent of the grid in WGS84. An item can intersect that extent but miss
 the grid near its corners, and many items cover only part of the grid. Choosing among the
-candidates is the next step and not part of `search`.
+candidates is the next step, {doc}`select`.
 
 ## Cloud cover
 

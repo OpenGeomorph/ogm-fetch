@@ -10,6 +10,14 @@ Searching
 
 .. autoclass:: ogm_fetch.Candidate
 
+Selecting
+---------
+
+.. autofunction:: ogm_fetch.select
+
+.. autoclass:: ogm_fetch.Acquisition
+   :members: start, end
+
 Errors
 ------
 

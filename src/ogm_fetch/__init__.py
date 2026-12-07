@@ -10,8 +10,17 @@ from importlib.metadata import version
 
 from ogm_fetch._retry import RetryError
 from ogm_fetch._search import Candidate, search
+from ogm_fetch._select import Acquisition, select
 from ogm_fetch._stac import StacError
 
-__all__ = ["Candidate", "RetryError", "StacError", "__version__", "search"]
+__all__ = [
+    "Acquisition",
+    "Candidate",
+    "RetryError",
+    "StacError",
+    "__version__",
+    "search",
+    "select",
+]
 
 __version__ = version("ogm-fetch")
