@@ -44,6 +44,8 @@ napoleon_use_ivar = True
 
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),
+    "ogm_cube": ("https://opengeomorph.github.io/ogm-cube/", None),
+    "pystac": ("https://pystac.readthedocs.io/en/stable/", None),
 }
 
 # Every cross-reference must resolve, so a renamed class or method breaks the build.

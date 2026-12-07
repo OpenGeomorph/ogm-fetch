@@ -12,3 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Project scaffold: package layout, pre-commit checks, CI, dependency audit and documentation build (#1)
 - Runtime dependencies pystac-client, for searching STAC catalogues, and planetary-computer, for
   signing the assets of Planetary Computer (#8)
+- `search`: find the items of a source for an `ogm_cube.Grid` and a period, as `Candidate` objects
+  in a fixed order, optionally up to a cloud cover. Sources are `sentinel-2-l2a` and
+  `landsat-c2-l2` (Landsat 8 and 9) on Planetary Computer (#10)
+- Runtime dependency ogm-cube 0.3.0, for the grid (#10)

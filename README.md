@@ -1,7 +1,7 @@
 # ogm-fetch
 
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](https://github.com/OpenGeomorph/ogm-fetch/blob/main/LICENSE)
-[![Status: design](https://img.shields.io/badge/status-design-lightgrey)](https://github.com/OpenGeomorph/ogm-fetch#current-state)
+[![Status: alpha](https://img.shields.io/badge/status-alpha-lightgrey)](https://github.com/OpenGeomorph/ogm-fetch#current-state)
 [![CI](https://github.com/OpenGeomorph/ogm-fetch/actions/workflows/ci.yml/badge.svg)](https://github.com/OpenGeomorph/ogm-fetch/actions/workflows/ci.yml)
 
 ## About
@@ -12,7 +12,8 @@ elevation in metres.
 
 ## Current state
 
-**Design.** The package setup is in place; searching, selecting and downloading are being designed.
+**Alpha.** Version 0.1.0.dev0 finds the items of Sentinel-2 L2A and Landsat 8 and 9 for a grid and a period.
+Selecting and downloading follow. The API may still change before 1.0.
 
 ## Scope
 
@@ -25,6 +26,26 @@ Out of scope:
 * The datacube format and assembling rasters onto the grid (ogm-cube)
 * Model-specific encoding of the data
 * Computing embeddings (ogm-embed)
+
+## Installation
+
+```bash
+uv add "ogm-fetch @ git+https://github.com/OpenGeomorph/ogm-fetch"
+```
+
+There is no release yet, so this installs the latest state of `main`.
+
+## Usage
+
+```python
+from ogm_cube import Grid
+from ogm_fetch import search
+
+grid = Grid("EPSG:32633", (10.0, 10.0), (500_000.0, 4_964_000.0, 536_000.0, 5_000_000.0))
+
+for candidate in search(grid, "2024-06-01/2024-08-31", "sentinel-2-l2a", max_cloud_cover=20):
+    print(candidate.time, candidate.id, candidate.cloud_cover)
+```
 
 ## Part of OpenGeomorph
 
