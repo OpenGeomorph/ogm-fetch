@@ -13,8 +13,8 @@ elevation in metres.
 ## Current state
 
 **Alpha.** Version 0.1.0.dev0 finds the items of Sentinel-2 L2A and Landsat 8 and 9 for a grid and a period,
-ranks their overpasses by coverage and cloud cover and downloads the part over the grid with its decoding. Building
-the datacube in one call follows. The API may still change before 1.0.
+ranks their overpasses by coverage and cloud cover, downloads the part over the grid with its decoding and builds
+the datacube in one call. The API may still change before 1.0.
 
 ## Scope
 
