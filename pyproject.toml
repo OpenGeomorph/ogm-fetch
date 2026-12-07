@@ -13,7 +13,10 @@ license-files = ["LICENSE"]
 authors = [
     { name = "Dennis Handy", email = "d.handy@uni-koeln.de" },
 ]
-dependencies = []
+dependencies = [
+    "planetary-computer>=1.0",
+    "pystac-client>=0.8",
+]
 
 [project.urls]
 Repository = "https://github.com/OpenGeomorph/ogm-fetch"
@@ -57,9 +60,18 @@ python_version = "3.12"
 strict = true
 files = ["src"]
 
+# planetary-computer ships no type information.
+[[tool.mypy.overrides]]
+module = ["planetary_computer", "planetary_computer.*"]
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"
+filterwarnings = [
+    # planetary-computer still uses the configuration style of pydantic 1.
+    "ignore::pydantic.warnings.PydanticDeprecatedSince20:planetary_computer",
+]
 
 [tool.coverage.run]
 branch = true
