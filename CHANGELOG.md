@@ -25,3 +25,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   file, including the Sentinel-2 offset from processing baseline 04.00. Failures are returned as
   `AssetFailure`, not raised (#14)
 - Runtime dependency rasterio, for reading and writing rasters (#14)
+- `build_cube`: build a cube on a grid in one call. For each source it searches, selects and
+  downloads the best acquisition, taking the next one if an asset fails, up to 3, and writes each
+  asset as a layer named by source and asset, such as `s2_B04`, described from a fixed table:
+  long name, units, band, wavelength, instrument, platform and time. `SCL` carries its classes;
+  classes and bit flags are resampled with `nearest`. `BuildError` when no acquisition can be
+  used (#16)

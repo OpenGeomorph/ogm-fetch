@@ -28,8 +28,17 @@ Downloading
 
 .. autoclass:: ogm_fetch.AssetFailure
 
+Building a cube
+---------------
+
+.. autofunction:: ogm_fetch.build_cube
+
+.. autoclass:: ogm_fetch.Build
+
 Errors
 ------
+
+.. autoexception:: ogm_fetch.BuildError
 
 .. autoexception:: ogm_fetch.StacError
 

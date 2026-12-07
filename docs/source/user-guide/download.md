@@ -14,7 +14,7 @@ result.complete  # False if an asset of an item could not be downloaded
 ```
 
 The files can be given to `CubeWriter.add_layer_from_rasters` of ogm-cube, which brings them onto
-the grid.
+the grid. {func}`~ogm_fetch.build_cube` does that for you, see [Building a cube](build.md).
 
 ## Assets
 
