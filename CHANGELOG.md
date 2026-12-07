@@ -20,3 +20,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   grid they cover and rank them by preferred source, coverage, cloud cover and closeness to a
   date, from metadata alone (#12)
 - Runtime dependency shapely, for the footprints of items on the grid (#12)
+- `download`: read the window of an acquisition over a grid into a cache the caller names, one
+  GeoTIFF per item and asset in its own CRS and resolution, with scale, offset and nodata in the
+  file, including the Sentinel-2 offset from processing baseline 04.00. Failures are returned as
+  `AssetFailure`, not raised (#14)
+- Runtime dependency rasterio, for reading and writing rasters (#14)

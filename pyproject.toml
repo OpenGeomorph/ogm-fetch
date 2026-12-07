@@ -17,6 +17,7 @@ dependencies = [
     "ogm-cube @ git+https://github.com/OpenGeomorph/ogm-cube@v0.3.0",
     "planetary-computer>=1.0",
     "pystac-client>=0.8",
+    "rasterio>=1.4",
     "shapely>=2.1",
 ]
 
@@ -67,9 +68,9 @@ python_version = "3.12"
 strict = true
 files = ["src"]
 
-# planetary-computer ships no type information.
+# planetary-computer and rasterio ship no type information.
 [[tool.mypy.overrides]]
-module = ["planetary_computer", "planetary_computer.*"]
+module = ["planetary_computer", "planetary_computer.*", "rasterio", "rasterio.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

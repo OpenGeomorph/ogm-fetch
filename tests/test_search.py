@@ -15,7 +15,7 @@ from ogm_fetch import _search as search_module
 from ogm_fetch._sources import SOURCES, source
 from ogm_fetch._stac import PLANETARY_COMPUTER
 
-# 36 km by 36 km in UTM zone 33N, near Zadar.
+# 36 km by 36 km in UTM zone 33N, in Lika, Croatia.
 _GRID = Grid("EPSG:32633", (10.0, 10.0), (500_000.0, 4_964_000.0, 536_000.0, 5_000_000.0))
 
 
@@ -200,10 +200,13 @@ def test_the_public_api_is_exported() -> None:
     assert ogm_fetch.search is search
     assert set(ogm_fetch.__all__) == {
         "Acquisition",
+        "AssetFailure",
         "Candidate",
+        "Download",
         "RetryError",
         "StacError",
         "__version__",
+        "download",
         "search",
         "select",
     }

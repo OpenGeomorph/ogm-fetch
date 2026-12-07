@@ -69,6 +69,20 @@ PRESETS: Final[Mapping[str, RetryPolicy]] = MappingProxyType(
             jitter=True,
             transient=(*_TRANSIENT_HTTP, "read failed", "maximum allowed time"),
         ),
+        # Reading rasters over HTTP with GDAL. Blob storage fails now and then while a tile is
+        # read, which GDAL reports as a failed block read rather than as an HTTP status.
+        "rasterio_io": RetryPolicy(
+            attempts=5,
+            base_wait=2.0,
+            jitter=True,
+            transient=(
+                *_TRANSIENT_HTTP,
+                "curl error",
+                "read failed",
+                "ireadblock failed",
+                "tiffreadencodedtile",
+            ),
+        ),
         # OGC Web Coverage Services, which answer slowly and are retried less often.
         "wcs": RetryPolicy(attempts=4, base_wait=5.0, jitter=False, transient=_TRANSIENT_HTTP),
     }

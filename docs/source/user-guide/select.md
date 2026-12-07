@@ -42,7 +42,7 @@ Coverage is compared in whole percent, so that an acquisition covering 99.8 % of
 put behind one covering all of it but with more cloud.
 
 The first acquisition is the choice. The others are fallbacks, for when the first cannot be read
-or turns out to be unusable.
+or turns out to be unusable. The next step is {doc}`download`.
 
 ## Options
 

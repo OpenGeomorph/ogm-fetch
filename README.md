@@ -12,8 +12,9 @@ elevation in metres.
 
 ## Current state
 
-**Alpha.** Version 0.1.0.dev0 finds the items of Sentinel-2 L2A and Landsat 8 and 9 for a grid and a period and
-ranks their overpasses by coverage and cloud cover. Downloading follows. The API may still change before 1.0.
+**Alpha.** Version 0.1.0.dev0 finds the items of Sentinel-2 L2A and Landsat 8 and 9 for a grid and a period,
+ranks their overpasses by coverage and cloud cover and downloads the part over the grid with its decoding. Building
+the datacube in one call follows. The API may still change before 1.0.
 
 ## Scope
 
@@ -39,13 +40,14 @@ There is no release yet, so this installs the latest state of `main`.
 
 ```python
 from ogm_cube import Grid
-from ogm_fetch import search, select
+from ogm_fetch import download, search, select
 
 grid = Grid("EPSG:32633", (10.0, 10.0), (500_000.0, 4_964_000.0, 536_000.0, 5_000_000.0))
 
 candidates = search(grid, "2024-06-01/2024-08-31", "sentinel-2-l2a", max_cloud_cover=20)
 best = select(candidates, grid)[0]
-print(best.day, best.coverage, best.cloud_cover, [c.id for c in best.candidates])
+result = download(best, grid, ["B04", "B08", "SCL"], "cache")
+print(best.day, best.coverage, result.files["B04"])
 ```
 
 ## Part of OpenGeomorph
