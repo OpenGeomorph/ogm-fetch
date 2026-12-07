@@ -17,6 +17,7 @@ dependencies = [
     "ogm-cube @ git+https://github.com/OpenGeomorph/ogm-cube@v0.3.0",
     "planetary-computer>=1.0",
     "pystac-client>=0.8",
+    "shapely>=2.1",
 ]
 
 [project.urls]
@@ -34,6 +35,7 @@ dev = [
     "pylint>=3.2",
     "pre-commit>=3.7",
     "pip-audit>=2.7",
+    "types-shapely>=2.0",
 ]
 docs = [
     "myst-parser>=4.0",

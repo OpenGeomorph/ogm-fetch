@@ -199,9 +199,11 @@ class TestSources:
 def test_the_public_api_is_exported() -> None:
     assert ogm_fetch.search is search
     assert set(ogm_fetch.__all__) == {
+        "Acquisition",
         "Candidate",
         "RetryError",
         "StacError",
         "__version__",
         "search",
+        "select",
     }
