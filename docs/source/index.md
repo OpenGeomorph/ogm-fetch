@@ -6,7 +6,8 @@ physical quantities, such as reflectance and elevation in metres; the datacube f
 defined by [ogm-cube](https://github.com/OpenGeomorph/ogm-cube).
 
 The package is in alpha, and its API may still change. Today it finds what a source offers for a
-grid and a period and selects among it; downloading follows.
+grid and a period, selects among it and downloads the part over the grid; building the datacube
+in one call follows.
 
 ```{toctree}
 :caption: Getting started
@@ -21,6 +22,7 @@ getting-started/installation
 
 user-guide/search
 user-guide/select
+user-guide/download
 ```
 
 ```{toctree}

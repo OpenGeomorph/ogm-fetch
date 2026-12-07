@@ -1206,6 +1206,7 @@ dependencies = [
     { name = "ogm-cube" },
     { name = "planetary-computer" },
     { name = "pystac-client" },
+    { name = "rasterio" },
     { name = "shapely" },
 ]
 
@@ -1235,6 +1236,7 @@ requires-dist = [
     { name = "ogm-cube", git = "https://github.com/OpenGeomorph/ogm-cube?rev=v0.3.0" },
     { name = "planetary-computer", specifier = ">=1.0" },
     { name = "pystac-client", specifier = ">=0.8" },
+    { name = "rasterio", specifier = ">=1.4" },
     { name = "shapely", specifier = ">=2.1" },
 ]
 
