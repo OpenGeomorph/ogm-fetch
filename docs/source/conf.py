@@ -55,6 +55,7 @@ nitpicky = True
 
 html_theme = "sphinx_rtd_theme"
 html_title = f"ogm-fetch {release}"
+html_logo = "../logo.svg"
 html_theme_options = {"navigation_depth": 3, "logo_only": False}
 html_context = {
     "display_github": True,

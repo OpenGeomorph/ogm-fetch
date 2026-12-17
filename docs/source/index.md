@@ -9,6 +9,10 @@ The package is in alpha, and its API may still change. It finds what a source of
 and a period, selects among it, downloads the part over the grid and builds the datacube in one
 call.
 
+```{image} _static/pipeline.svg
+:alt: build_cube runs search, select and download for a grid and a period, reading from Planetary Computer into a cache, and ogm-cube writes the cached rasters as layers of a cube; if an asset fails, the next acquisition is taken.
+```
+
 ```{toctree}
 :caption: Getting started
 :maxdepth: 2
