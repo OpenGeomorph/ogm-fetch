@@ -31,7 +31,7 @@ _MARGIN: Final = 3
 # Points per edge when the grid extent is transformed into the CRS of an asset.
 _DENSIFY: Final = 21
 # Changing how files are cut or written changes this, so that old cache entries are not reused.
-_LAYOUT: Final = 1
+_LAYOUT: Final = 2
 _READ_POLICY: RetryPolicy | str = "rasterio_io"
 _GDAL_OPTIONS: Final = {
     # Opening a remote file would otherwise list its whole directory first.
@@ -231,15 +231,23 @@ def _cut(href: str, grid: Grid, target: Path, codes: Decoding) -> bool:
 
 
 def _window(src: rasterio.io.DatasetReader, grid: Grid) -> Window | None:
-    """The window of ``src`` over ``grid`` with a margin, or ``None`` if they do not meet."""
-    bounds = transform_bounds(grid.crs, src.crs, *grid.bounds, densify_pts=_DENSIFY)
-    window = from_bounds(*bounds, transform=src.transform)
+    """The window of ``src`` over ``grid`` with a margin, or ``None`` if ``src`` misses the grid.
+
+    A raster that only reaches the margin misses the grid: it would have nothing on the grid
+    itself, and ogm-cube rejects such rasters. The test is the one ogm-cube applies, on the grid's
+    bounds in the raster's CRS.
+    """
+    west, south, east, north = transform_bounds(
+        grid.crs, src.crs, *grid.bounds, densify_pts=_DENSIFY
+    )
+    left, bottom, right, top = src.bounds
+    if max(west, left) >= min(east, right) or max(south, bottom) >= min(north, top):
+        return None
+    window = from_bounds(west, south, east, north, transform=src.transform)
     col = max(math.floor(window.col_off) - _MARGIN, 0)
     row = max(math.floor(window.row_off) - _MARGIN, 0)
     col_end = min(math.ceil(window.col_off + window.width) + _MARGIN, src.width)
     row_end = min(math.ceil(window.row_off + window.height) + _MARGIN, src.height)
-    if col >= col_end or row >= row_end:
-        return None
     return Window(col, row, col_end - col, row_end - row)
 
 

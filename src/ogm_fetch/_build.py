@@ -95,12 +95,12 @@ def build_cube(
 
     Raises:
         ValueError: If ``assets`` is empty, names an unknown source or an asset a source does not
-            offer, or if ``resampling`` or ``workers`` is invalid. This is checked before anything
-            is searched.
+            offer, if ``near`` has no time zone, or if ``resampling`` or ``workers`` is invalid.
+            This is checked before anything is searched.
         BuildError: If no acquisition of a source covers the grid, or none of those tried could
             be downloaded completely. No cube is written then.
     """
-    _check_request(assets, resampling, workers)
+    _check_request(assets, near, resampling, workers)
     chosen = {
         name: _acquire(
             grid,
@@ -124,11 +124,16 @@ def build_cube(
     )
 
 
-def _check_request(assets: Mapping[str, Sequence[str]], resampling: str, workers: int) -> None:
+def _check_request(
+    assets: Mapping[str, Sequence[str]], near: datetime | None, resampling: str, workers: int
+) -> None:
     if not assets:
         raise ValueError("assets must name at least one source")
     for name, keys in assets.items():
         _check_assets(keys, _source(name))
+    # select checks this too, but only after the first source has been searched.
+    if near is not None and near.utcoffset() is None:
+        raise ValueError(f"near must have a time zone, got {near.isoformat()}")
     if resampling not in RESAMPLING:
         known = ", ".join(sorted(RESAMPLING))
         raise ValueError(f"unknown resampling {resampling!r}; ogm-cube knows {known}")

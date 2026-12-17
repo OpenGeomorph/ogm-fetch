@@ -152,6 +152,18 @@ class TestWindow:
         download(acquisition, _GRID, ["red"], tmp_path / "cache")
         assert [Path(href) for href in opened] == [beside]
 
+    @pytest.mark.parametrize("width", [98, 100], ids=["inside the margin", "touching the grid"])
+    def test_a_raster_that_only_reaches_the_margin_gives_no_file(
+        self, tmp_path: Path, width: int
+    ) -> None:
+        # The raster ends 20 m or 0 m west of the grid: ogm-cube would find nothing on the grid.
+        source = _raster(tmp_path / "red.tif", origin=(499_000.0, 5_001_000.0), shape=(300, width))
+        result = download(
+            _acquisition(_candidate("a", {"red": source})), _GRID, ["red"], tmp_path / "cache"
+        )
+        assert result.files == {"red": ()}
+        assert result.complete
+
 
 class TestCache:
     def test_a_cached_file_is_used_without_opening_the_raster(
