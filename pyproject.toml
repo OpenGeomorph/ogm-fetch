@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ogm-fetch"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Data acquisition for OpenGeomorph: search, select and download geodata and build datacubes"
 readme = "README.md"
 requires-python = ">=3.12"
