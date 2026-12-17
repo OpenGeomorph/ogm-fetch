@@ -58,7 +58,8 @@ Measurements are resampled with `bilinear`, or with the method given as `resampl
   values, such as `cast_shadows` and `not_vegetated`. Class 0 means no data and is missing in the
   cube.
 - `qa_pixel`, the Landsat pixel quality, holds bit flags. ogm-cube can describe classes but not
-  bit masks, so the layer has no class description; its values are the stored numbers.
+  bit masks, so the layer has no class description; its values are the stored numbers. 1, which
+  marks fill, is missing in the cube.
 
 ## Which acquisition is used
 

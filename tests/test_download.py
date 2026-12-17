@@ -223,9 +223,20 @@ class TestDecoding:
             (2.75e-05, -0.2, 0.0)
         )
 
-    def test_an_asset_without_raster_bands_is_not_scaled(self, tmp_path: Path) -> None:
-        candidate = _candidate("a", {"red": _raster(tmp_path / "red.tif")})
-        assert self._written(self._download(tmp_path, candidate, "red")) == (1.0, 0.0, None)
+    @pytest.mark.parametrize(
+        ("asset", "decoding"),
+        [
+            ("red", (2.75e-05, -0.2, 0.0)),
+            ("lwir11", (0.00341802, 149.0, 0.0)),
+            # Bit 0 of qa_pixel marks fill.
+            ("qa_pixel", (1.0, 0.0, 1.0)),
+        ],
+    )
+    def test_landsat_without_raster_bands_is_decoded_as_usgs_documents(
+        self, tmp_path: Path, asset: str, decoding: tuple[float, float, float]
+    ) -> None:
+        candidate = _candidate("a", {asset: _raster(tmp_path / f"{asset}.tif")})
+        assert self._written(self._download(tmp_path, candidate, asset)) == pytest.approx(decoding)
 
     def test_what_raster_bands_leave_out_comes_from_the_source(self, tmp_path: Path) -> None:
         bands = {"B04": [{"nodata": 65535}]}

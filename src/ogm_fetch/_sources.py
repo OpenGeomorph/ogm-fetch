@@ -200,6 +200,19 @@ def _s2_has_offset(item: Item) -> bool:
     return time is not None and time >= _S2_OFFSET_SINCE
 
 
+# The scale and offset USGS gives for Collection 2 Level-2 products, which the items on Planetary
+# Computer also state. In qa_pixel, bit 0 marks fill, so a pixel without data is 1, not 0.
+_LANDSAT_SPECTRAL: Final = frozenset(_LANDSAT_WAVELENGTHS)
+
+
+def _landsat(_item: Item, asset: str) -> Decoding:
+    if asset in _LANDSAT_SPECTRAL:
+        return Decoding(scale=2.75e-5, offset=-0.2, nodata=0)
+    if asset == "lwir11":
+        return Decoding(scale=0.00341802, offset=149.0, nodata=0)
+    return Decoding(nodata=1)
+
+
 SOURCES: Final[Mapping[str, Source]] = MappingProxyType(
     {
         source.name: source
@@ -212,8 +225,7 @@ SOURCES: Final[Mapping[str, Source]] = MappingProxyType(
                 bands=MappingProxyType(_S2_BANDS),
                 decoding=_sentinel_2,
             ),
-            # The collection also holds Landsat 4, 5 and 7, whose assets differ. Its items state
-            # scale, offset and nodata in raster:bands.
+            # The collection also holds Landsat 4, 5 and 7, whose assets differ.
             Source(
                 "landsat-c2-l2",
                 PLANETARY_COMPUTER,
@@ -221,6 +233,7 @@ SOURCES: Final[Mapping[str, Source]] = MappingProxyType(
                 {"platform": {"in": ["landsat-8", "landsat-9"]}},
                 prefix="landsat",
                 bands=MappingProxyType(_LANDSAT_BANDS),
+                decoding=_landsat,
             ),
         )
     }

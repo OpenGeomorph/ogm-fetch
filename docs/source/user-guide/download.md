@@ -38,8 +38,11 @@ An item whose raster does not reach the grid gets no file, also when it reaches 
 Each file records how its numbers become physical values, as scale, offset and nodata of its band,
 which ogm-cube applies to each raster on its own:
 
-- Where the item states them in `raster:bands`, as Landsat does, those values are used. Landsat
-  surface reflectance is decoded with scale 0.0000275 and offset −0.2.
+- Where the item states them in `raster:bands`, as Landsat does, those values are used.
+- Where it does not, ogm-fetch uses the values USGS gives for Landsat Collection 2 Level-2:
+  surface reflectance with scale 0.0000275 and offset −0.2, `lwir11` with scale 0.00341802 and
+  offset 149, both with nodata 0. `qa_pixel` holds bit flags and is not scaled; its nodata is 1,
+  because bit 0 marks fill.
 - Sentinel-2 states none. Its spectral bands are decoded with scale 0.0001, and from processing
   baseline 04.00, which ESA introduced on 2022-01-25, with offset −0.1, because from then on 1000
   is added to every stored number. Without a readable baseline, the date of the item decides.
