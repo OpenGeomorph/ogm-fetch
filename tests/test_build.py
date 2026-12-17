@@ -151,6 +151,16 @@ class TestLayers:
         assert datetime.fromisoformat(info.acquisition_time) == _TIME
         assert info.acquisition_end is None
 
+    def test_an_acquisition_without_a_platform_records_none(
+        self, tmp_path: Path, catalogue: _Catalogue
+    ) -> None:
+        catalogue.candidates["landsat-c2-l2"] = [
+            _candidate("a", {"red": _raster(tmp_path / "red.tif")}, platform=None)
+        ]
+        result = _build_landsat(tmp_path, ["red"])
+        with open_cube(result.path) as cube:
+            assert cube.layers["landsat_red"].platform is None
+
     def test_surface_temperature_is_in_kelvin(self, tmp_path: Path, catalogue: _Catalogue) -> None:
         catalogue.candidates["landsat-c2-l2"] = [
             _candidate("a", {"lwir11": _raster(tmp_path / "lwir11.tif")})
@@ -298,6 +308,30 @@ class TestFallback:
         result = _build_landsat(tmp_path, ["red"])
         assert result.acquisitions["landsat-c2-l2"].candidates[0].id == "near"
 
+    def test_an_acquisition_that_only_reaches_the_margin_is_skipped(
+        self, tmp_path: Path, catalogue: _Catalogue
+    ) -> None:
+        # It ends 20 m west of the grid, inside the margin download reads around the grid.
+        edge = tmp_path / "edge.tif"
+        with rasterio.open(
+            edge,
+            "w",
+            driver="GTiff",
+            height=10,
+            width=10,
+            count=1,
+            dtype="uint16",
+            crs="EPSG:32633",
+            transform=Affine(10.0, 0, 499_880.0, 0, -10.0, 5_000_000.0),
+        ) as dst:
+            dst.write(np.ones((1, 10, 10), dtype="uint16"))
+        catalogue.candidates["landsat-c2-l2"] = [
+            _candidate("edge", {"red": edge}, cloud=5.0),
+            _candidate("near", {"red": _raster(tmp_path / "n.tif")}, cloud=50.0, time=_late(1)),
+        ]
+        result = _build_landsat(tmp_path, ["red"])
+        assert result.acquisitions["landsat-c2-l2"].candidates[0].id == "near"
+
     def test_at_most_three_acquisitions_are_tried(
         self, tmp_path: Path, catalogue: _Catalogue, downloads: list[str]
     ) -> None:
@@ -348,6 +382,11 @@ class TestRequest:
             ({"landsat-c2-l2": []}, {}, "at least one asset"),
             ({"landsat-c2-l2": ["red"]}, {"resampling": "smooth"}, "unknown resampling"),
             ({"landsat-c2-l2": ["red"]}, {"workers": 0}, "workers must be at least 1"),
+            (
+                {"landsat-c2-l2": ["red"]},
+                {"near": datetime(2024, 6, 15)},
+                "near must have a time zone",
+            ),
         ],
     )
     def test_the_request_is_checked_before_anything_is_searched(

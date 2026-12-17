@@ -33,7 +33,7 @@ A key the source does not offer is an error before anything is read.
 For each item and asset, only the window over the grid is read, with a margin of 3 pixels of the
 source on each side, so that resampling finds its neighbours at the edge of the grid. The window
 is written unchanged: in the CRS and resolution of the asset, with the numbers as they are stored.
-An item whose raster does not reach the grid gets no file.
+An item whose raster does not reach the grid gets no file, also when it reaches only the margin.
 
 Each file records how its numbers become physical values, as scale, offset and nodata of its band,
 which ogm-cube applies to each raster on its own:
