@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "ogm-fetch"
+abstract: >-
+  Data acquisition of OpenGeomorph: search, select and download satellite data
+  for a grid and build datacubes from it, with physical quantities and the
+  provenance of every layer.
+version: 0.1.0
+date-released: "2026-12-17"
+license: GPL-3.0-or-later
+repository-code: "https://github.com/OpenGeomorph/ogm-fetch"
+authors:
+  - family-names: Handy
+    given-names: Dennis
+    affiliation: University of Cologne
+    orcid: "https://orcid.org/0000-0002-8057-720X"
+keywords:
+  - geospatial
+  - remote sensing
+  - stac
+  - datacube

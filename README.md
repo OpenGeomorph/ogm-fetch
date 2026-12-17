@@ -12,7 +12,7 @@ elevation in metres.
 
 ## Current state
 
-**Alpha.** Version 0.1.0.dev0 finds the items of Sentinel-2 L2A and Landsat 8 and 9 for a grid and a period,
+**Alpha.** Version 0.1.0 finds the items of Sentinel-2 L2A and Landsat 8 and 9 for a grid and a period,
 ranks their overpasses by coverage and cloud cover, downloads the part over the grid with its decoding and builds
 the datacube in one call. The API may still change before 1.0.
 
@@ -31,10 +31,10 @@ Out of scope:
 ## Installation
 
 ```bash
-uv add "ogm-fetch @ git+https://github.com/OpenGeomorph/ogm-fetch"
+uv add "ogm-fetch @ git+https://github.com/OpenGeomorph/ogm-fetch@v0.1.0"
 ```
 
-There is no release yet, so this installs the latest state of `main`.
+Without `@v0.1.0`, the latest state of `main` is installed.
 
 ## Usage
 
