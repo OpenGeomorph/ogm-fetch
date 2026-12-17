@@ -57,7 +57,9 @@ See [OpenGeomorph](https://github.com/OpenGeomorph) for all packages.
 
 ## Links
 
+* [Documentation](https://opengeomorph.github.io/ogm-fetch/)
 * [Changelog](https://github.com/OpenGeomorph/ogm-fetch/blob/main/CHANGELOG.md)
+* [How to cite](https://github.com/OpenGeomorph/ogm-fetch/blob/main/CITATION.cff)
 * [Contributing](https://github.com/OpenGeomorph/.github/blob/main/CONTRIBUTING.md)
 * License: GNU General Public License v3.0 or later
   ([GPL-3.0-or-later](https://github.com/OpenGeomorph/ogm-fetch/blob/main/LICENSE))
