@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The ogm-fetch pipeline</title>
+  <!-- Source of docs/source/_static/pipeline.svg. Drawn with the diagram-design skill and the
+       OpenGeomorph profile (branding colors, system fonts, no Google Fonts). -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #F3EBDD;
+      --color-ink:     #1E3550;
+      --color-muted:   #3F5670;
+      --color-accent:  #7F5F00;
+      --font-sans:     'Inter', system-ui, sans-serif;
+      --font-title:    'Inter Display', 'Inter', system-ui, sans-serif;
+      --font-mono:     ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-title);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 832px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · ogm-fetch</p>
+    <h1>The ogm-fetch pipeline</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 832 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pipeline-title pipeline-desc">
+    <title id="pipeline-title">The ogm-fetch pipeline</title>
+    <desc id="pipeline-desc">build_cube runs search, select and download for a grid and a period, reading from Planetary Computer into a cache, and ogm-cube writes the cached rasters as layers of a cube; if an asset fails, the next acquisition is taken.</desc>
+    <defs>
+      <marker id="pipeline-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3F5670"/></marker>
+    </defs>
+    <rect width="100%" height="100%" fill="#F3EBDD"/>
+    <!-- build_cube boundary -->
+    <rect x="168" y="88" width="488" height="120" rx="8" fill="rgba(30,53,80,0.02)" stroke="#7F5F00" stroke-width="1"/>
+    <rect x="176" y="82" width="64" height="12" rx="2" fill="#F3EBDD"/>
+    <text x="208" y="91" fill="#7F5F00" font-size="8" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle" letter-spacing="0.1em">build_cube</text>
+
+    <!-- arrows before nodes -->
+    <line x1="120" y1="148" x2="182" y2="148" stroke="#3F5670" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+    <line x1="288" y1="148" x2="358" y2="148" stroke="#3F5670" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+    <line x1="464" y1="148" x2="534" y2="148" stroke="#3F5670" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+    <line x1="236" y1="120" x2="236" y2="58" stroke="#3F5670" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+    <line x1="588" y1="120" x2="588" y2="58" stroke="#3F5670" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+    <line x1="604" y1="176" x2="604" y2="230" stroke="#3F5670" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+    <line x1="640" y1="260" x2="702" y2="260" stroke="#3F5670" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+    <line x1="756" y1="232" x2="756" y2="178" stroke="#3F5670" stroke-width="1.2" marker-end="url(#pipeline-arrow)"/>
+    <path d="M572,176 V184 Q572,192 564,192 H420 Q412,192 412,184 V178" fill="none" stroke="#3F5670" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#pipeline-arrow)"/>
+
+    <!-- arrow labels -->
+    <rect x="296" y="128" width="56" height="12" rx="2" fill="#F3EBDD"/>
+    <text x="324" y="137" fill="#4E6680" font-size="8" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle" letter-spacing="0.06em">CANDIDATES</text>
+    <rect x="472" y="128" width="56" height="12" rx="2" fill="#F3EBDD"/>
+    <text x="500" y="137" fill="#4E6680" font-size="8" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle" letter-spacing="0.06em">ACQUISITION</text>
+    <rect x="244" y="66" width="64" height="12" rx="2" fill="#F3EBDD"/>
+    <text x="276" y="75" fill="#4E6680" font-size="8" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle" letter-spacing="0.06em">STAC SEARCH</text>
+    <rect x="596" y="66" width="64" height="12" rx="2" fill="#F3EBDD"/>
+    <text x="628" y="75" fill="#4E6680" font-size="8" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle" letter-spacing="0.06em">READ ASSETS</text>
+    <rect x="612" y="212" width="40" height="12" rx="2" fill="#F3EBDD"/>
+    <text x="632" y="221" fill="#4E6680" font-size="8" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle" letter-spacing="0.06em">WRITE</text>
+    <rect x="652" y="240" width="40" height="12" rx="2" fill="#F3EBDD"/>
+    <text x="672" y="249" fill="#4E6680" font-size="8" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle" letter-spacing="0.06em">LAYERS</text>
+    <rect x="764" y="198" width="40" height="12" rx="2" fill="#F3EBDD"/>
+    <text x="784" y="207" fill="#4E6680" font-size="8" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle" letter-spacing="0.06em">WRITE</text>
+    <rect x="468" y="172" width="64" height="12" rx="2" fill="#F3EBDD"/>
+    <text x="500" y="181" fill="#4E6680" font-size="8" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle" letter-spacing="0.06em">ON FAILURE</text>
+
+    <rect x="16" y="120" width="104" height="56" rx="6" fill="#F3EBDD"/>
+    <rect x="16" y="120" width="104" height="56" rx="6" fill="rgba(63,86,112,0.10)" stroke="#4E6680" stroke-width="1"/>
+    <rect x="24" y="126" width="32" height="12" rx="2" fill="none" stroke="#4E6680" stroke-opacity="0.5" stroke-width="0.8"/>
+    <text x="40" y="135" fill="#4E6680" font-size="7" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle" letter-spacing="0.08em">IN</text>
+    <text x="68" y="152" fill="#1E3550" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Grid, period</text>
+    <text x="68" y="166" fill="#3F5670" font-size="9" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle">ogm_cube.Grid</text>
+    <rect x="184" y="8" width="456" height="48" rx="6" fill="#F3EBDD"/>
+    <rect x="184" y="8" width="456" height="48" rx="6" fill="rgba(30,53,80,0.03)" stroke="rgba(30,53,80,0.30)" stroke-width="1"/>
+    <rect x="192" y="14" width="32" height="12" rx="2" fill="none" stroke="#4E6680" stroke-opacity="0.5" stroke-width="0.8"/>
+    <text x="208" y="23" fill="#4E6680" font-size="7" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle" letter-spacing="0.08em">API</text>
+    <text x="412" y="36" fill="#1E3550" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Planetary Computer</text>
+    <text x="412" y="50" fill="#3F5670" font-size="9" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle">STAC catalogue · signed assets</text>
+    <rect x="184" y="120" width="104" height="56" rx="6" fill="#F3EBDD"/>
+    <rect x="184" y="120" width="104" height="56" rx="6" fill="#ffffff" stroke="#1E3550" stroke-width="1"/>
+    <rect x="192" y="126" width="32" height="12" rx="2" fill="none" stroke="#4E6680" stroke-opacity="0.5" stroke-width="0.8"/>
+    <text x="208" y="135" fill="#4E6680" font-size="7" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle" letter-spacing="0.08em">FN</text>
+    <text x="236" y="152" fill="#1E3550" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">search</text>
+    <text x="236" y="166" fill="#3F5670" font-size="9" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle">Candidate</text>
+    <rect x="360" y="120" width="104" height="56" rx="6" fill="#F3EBDD"/>
+    <rect x="360" y="120" width="104" height="56" rx="6" fill="#ffffff" stroke="#1E3550" stroke-width="1"/>
+    <rect x="368" y="126" width="32" height="12" rx="2" fill="none" stroke="#4E6680" stroke-opacity="0.5" stroke-width="0.8"/>
+    <text x="384" y="135" fill="#4E6680" font-size="7" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle" letter-spacing="0.08em">FN</text>
+    <text x="412" y="152" fill="#1E3550" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">select</text>
+    <text x="412" y="166" fill="#3F5670" font-size="9" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle">Acquisition</text>
+    <rect x="536" y="120" width="104" height="56" rx="6" fill="#F3EBDD"/>
+    <rect x="536" y="120" width="104" height="56" rx="6" fill="#ffffff" stroke="#1E3550" stroke-width="1"/>
+    <rect x="544" y="126" width="32" height="12" rx="2" fill="none" stroke="#4E6680" stroke-opacity="0.5" stroke-width="0.8"/>
+    <text x="560" y="135" fill="#4E6680" font-size="7" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle" letter-spacing="0.08em">FN</text>
+    <text x="588" y="152" fill="#1E3550" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">download</text>
+    <text x="588" y="166" fill="#3F5670" font-size="9" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle">GeoTIFF windows</text>
+    <rect x="536" y="232" width="104" height="56" rx="6" fill="#F3EBDD"/>
+    <rect x="536" y="232" width="104" height="56" rx="6" fill="rgba(30,53,80,0.05)" stroke="#3F5670" stroke-width="1"/>
+    <rect x="544" y="238" width="32" height="12" rx="2" fill="none" stroke="#4E6680" stroke-opacity="0.5" stroke-width="0.8"/>
+    <text x="560" y="247" fill="#4E6680" font-size="7" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DIR</text>
+    <text x="588" y="264" fill="#1E3550" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Cache</text>
+    <text x="588" y="278" fill="#3F5670" font-size="9" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle">caller's folder</text>
+    <rect x="704" y="232" width="104" height="56" rx="6" fill="#F3EBDD"/>
+    <rect x="704" y="232" width="104" height="56" rx="6" fill="#ffffff" stroke="#1E3550" stroke-width="1"/>
+    <rect x="712" y="238" width="32" height="12" rx="2" fill="none" stroke="#4E6680" stroke-opacity="0.5" stroke-width="0.8"/>
+    <text x="728" y="247" fill="#4E6680" font-size="7" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LIB</text>
+    <text x="756" y="264" fill="#1E3550" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">ogm-cube</text>
+    <text x="756" y="278" fill="#3F5670" font-size="9" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle">CubeWriter</text>
+    <rect x="704" y="120" width="104" height="56" rx="6" fill="#F3EBDD"/>
+    <rect x="704" y="120" width="104" height="56" rx="6" fill="rgba(30,53,80,0.05)" stroke="#3F5670" stroke-width="1"/>
+    <rect x="712" y="126" width="32" height="12" rx="2" fill="none" stroke="#4E6680" stroke-opacity="0.5" stroke-width="0.8"/>
+    <text x="728" y="135" fill="#4E6680" font-size="7" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle" letter-spacing="0.08em">FILE</text>
+    <text x="756" y="152" fill="#1E3550" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif" text-anchor="middle">Cube</text>
+    <text x="756" y="166" fill="#3F5670" font-size="9" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" text-anchor="middle">NetCDF4 · .nc</text>
+    <line x1="16" y1="312" x2="816" y2="312" stroke="rgba(30,53,80,0.10)" stroke-width="0.8"/>
+    <text x="16" y="332" fill="#3F5670" font-size="8" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace" letter-spacing="0.14em">LEGEND</text>
+    <line x1="96" y1="329" x2="128" y2="329" stroke="#3F5670" stroke-width="1.2"/>
+    <text x="136" y="332" fill="#4E6680" font-size="9" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace">data flow</text>
+    <line x1="232" y1="329" x2="264" y2="329" stroke="#3F5670" stroke-width="1" stroke-dasharray="4,3"/>
+    <text x="272" y="332" fill="#4E6680" font-size="9" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace">next acquisition</text>
+    <rect x="408" y="323" width="32" height="12" rx="2" fill="rgba(30,53,80,0.02)" stroke="#7F5F00" stroke-width="1"/>
+    <text x="448" y="332" fill="#4E6680" font-size="9" font-family="ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', monospace">one call to build_cube</text>
+  </svg>
+    </div>
+  </div>
+</body>
+</html>

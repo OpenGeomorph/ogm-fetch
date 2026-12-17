@@ -46,3 +46,13 @@ The documentation is built with warnings as errors, as in CI:
 ```bash
 uv run sphinx-build -W --keep-going -b html docs/source docs/_build/html
 ```
+
+The pipeline diagram on the start page, `docs/source/_static/pipeline.svg`, is exported from
+`docs/diagrams/pipeline.html`. Change the HTML and export it again with the
+[diagram-design](https://github.com/cathrynlavery/diagram-design) skill:
+
+```bash
+python3 scripts/export_svg.py --system-fonts docs/diagrams/pipeline.html docs/source/_static/pipeline.svg
+```
+
+The command runs from the directory of the installed skill, with the paths given in full.
